@@ -7,4 +7,4 @@ the code; these prompts are my side of the conversation. Times are US Eastern.
 Not included: Claude’s replies and tool output, and context the editor attaches automatically
 (which file I had open). Exported from the local Claude Code session logs with `export_prompts.py`.
 
-- [December 7, 2026](2026-12-07.md) · 23 entries
+- [December 7, 2026](2026-12-07.md) · 24 entries

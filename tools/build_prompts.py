@@ -128,7 +128,7 @@ PAGE = """<!doctype html>
   {build}
 
   <h2 id="portfolio">2 · Making this portfolio (Claude Code · Claude Opus 5.5)</h2>
-  <p>Claude Code wrote this site's code and the first draft of its text from these prompts; I edited the text.</p>
+  <p>The whole Claude Code conversation in which I made this portfolio, every message I sent, verbatim. Claude Code wrote this site's code and the first draft of its text from these prompts; I edited the text.</p>
   {portfolio}
 </main>
 <footer>Theodor Bulacovschi · CIS 4120/5120 · University of Pennsylvania · Fall 2026</footer>
