@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Weigh In · Implementation case study · Theodor Bulacovschi</title>
+  <meta name="description" content="How I took Weigh In from hand sketches and a wireframe to a deployed, real-time web app — CIS 4120/5120 final project, University of Pennsylvania." />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Site code written by Claude Code (Claude Opus 5.5); see the AI attribution section. -->
+</head>
+<body>
+
+<header class="topbar">
+  <img src="assets/logo.svg" alt="" />
+  <span class="name">Weigh In</span>
+  <span>· Theodor Bulacovschi</span>
+  <span class="spacer"></span>
+  <a class="pill" href="https://weigh-in-liart.vercel.app">Live app ↗</a>
+  <a class="pill" href="https://github.com/theodorbuth/weigh-in">GitHub ↗</a>
+</header>
+
+<div class="layout">
+
+<nav class="toc" aria-label="Contents">
+  <p>Contents</p>
+  <ol>
+    <li><a href="#overview"><span class="dot" style="--c: var(--presentation)"></span>Overview</a></li>
+    <li><a href="#sketches"><span class="dot" style="--c: var(--research)"></span>Sketches → wireframe</a></li>
+    <li><a href="#implementation"><span class="dot" style="--c: var(--coding)"></span>Implementation</a>
+      <ol>
+        <li><a href="#requirements">Requirements</a></li>
+        <li><a href="#process">How I worked</a></li>
+        <li><a href="#milestones">Milestones</a></li>
+        <li><a href="#design-to-code">Design → code</a></li>
+      </ol>
+    </li>
+    <li><a href="#result"><span class="dot" style="--c: var(--green)"></span>Final result</a></li>
+    <li><a href="#reflection"><span class="dot" style="--c: var(--slides)"></span>Reflection</a></li>
+    <li><a href="#ai"><span class="dot" style="--c: var(--navy)"></span>AI attribution</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<!-- ============================== OVERVIEW ============================== -->
+<section id="overview" class="hero">
+  <div class="eyebrow"><span class="stone" style="--c: var(--presentation)"></span>CIS 4120/5120 · Final project · Individual case study</div>
+  <h1>Weigh In: from a pencil sketch to a live, real-time app</h1>
+  <p class="lede">
+    In student teams, effort is invisible and talking about an unfair split is awkward. Weigh In makes it a weekly
+    ritual: everyone privately logs their hours as <strong>stones</strong>, seals them, and the team sees every pile
+    at the same moment, then rebalances what's left and agrees on a plan.
+  </p>
+  <div class="meta">
+    <a class="pill dark" href="https://weigh-in-liart.vercel.app">Open Weigh In ↗</a>
+    <a class="pill" href="#result">Demo video</a>
+  </div>
+
+  <div class="team">
+    <div class="card me">
+      <h4>Theodor Bulacovschi (me)</h4>
+      <p>Sketches, the lo-fi wireframe, and implementation lead.</p>
+    </div>
+    <div class="card">
+      <h4>Diasali Karim</h4>
+      <p>User research, alternative wireframes, hi-fi iteration.</p>
+    </div>
+    <div class="card">
+      <h4>Ornella Rukundo Mugeni</h4>
+      <p>Led the hi-fi prototypes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== SKETCHES ============================== -->
+<section id="sketches">
+  <div class="eyebrow"><span class="stone" style="--c: var(--research)"></span>My contribution · Sketches and lo-fi</div>
+  <h2>Sketches → wireframe</h2>
+  <p>
+    My three sketches set the metaphor the app still uses: a <strong>balance scale</strong> as the front door, a
+    <strong>team pile</strong>, and a <strong>quarry</strong> where a pebble is half an hour, a stone an hour and a
+    boulder a big chunk of hidden work. Each became a frame of my lo-fi wireframe, and later a real screen.
+  </p>
+
+  <div class="grid2" style="grid-template-columns: minmax(0, 2fr) minmax(0, 5fr); align-items: start;">
+    <figure style="margin-top:0">
+      <a class="zoom" href="assets/sketches/theodor-sketches-foldout.png"><img src="assets/sketches/theodor-sketches-foldout.png" alt="Three pencil sketches on one folded sheet: a balance scale with 'Create new' and 'Visit existing' pans; people linked to the team's pile so far with an invite link; and 'What did you carry this week' with pebble, stone and boulder sizes next to task piles." loading="lazy" /></a>
+      <figcaption>My sketches (pencil). Home, Team, weekly check-in.</figcaption>
+    </figure>
+    <div>
+      <div class="flow" style="margin-top:0">
+        <figure><a class="zoom" href="assets/figma/wireframe-4-home.png"><img src="assets/figma/wireframe-4-home.png" alt="Wireframe: balance scale with 'New project' and 'Visit existing' pans." loading="lazy" /></a><figcaption><b>Wireframe · Home</b></figcaption></figure>
+        <figure><a class="zoom" href="assets/figma/wireframe-5-team.png"><img src="assets/figma/wireframe-5-team.png" alt="Wireframe: person cards on the left, the pile of completed work on the right." loading="lazy" /></a><figcaption><b>Wireframe · Team</b></figcaption></figure>
+        <figure><a class="zoom" href="assets/figma/wireframe-6-quarry.png"><img src="assets/figma/wireframe-6-quarry.png" alt="Wireframe 'Your quarry': pebble, stone and boulder sizes and four task pits." loading="lazy" /></a><figcaption><b>Wireframe · Your quarry</b></figcaption></figure>
+      </div>
+      <div class="flow">
+        <figure><a class="zoom" href="assets/build/10-home.png"><img src="assets/build/10-home.png" alt="Built Home: navy balance scale above project cards with stone piles." loading="lazy" /></a><figcaption><b>Built · Home</b></figcaption></figure>
+        <figure><a class="zoom" href="assets/build/06-team-after-reveal.png"><img src="assets/build/06-team-after-reveal.png" alt="Built Team view: one 3D pile per person on a light stage." loading="lazy" /></a><figcaption><b>Built · Team</b></figcaption></figure>
+        <figure><a class="zoom" href="assets/build/10-my-stones.png"><img src="assets/build/10-my-stones.png" alt="Built My stones: category pits with glossy stones sized by hours." loading="lazy" /></a><figcaption><b>Built · My stones</b></figcaption></figure>
+      </div>
+    </div>
+  </div>
+  <p>
+    Between the two rows sit Ornella's and Diasali's hi-fi prototypes, the spec I built against
+    (<a href="#design-to-code">compared below</a>).
+  </p>
+</section>
+
+<!-- ============================== IMPLEMENTATION ============================== -->
+<section id="implementation">
+  <div class="eyebrow"><span class="stone" style="--c: var(--coding)"></span>My contribution · Implementation lead</div>
+  <h2>Implementation</h2>
+  <p>
+    I led the build with Claude Code writing the code. I chose the stack, made every product decision, owned
+    GitHub, Vercel and Supabase, tested each feature on the live app with two accounts, and made every commit.
+    <strong>Stack:</strong> React + TypeScript + Vite on Vercel; Supabase for Postgres, row-level security, auth,
+    real-time sync and scheduled jobs.
+  </p>
+
+  <h3 id="requirements">Technical requirements</h3>
+  <p>Eight approved by our TA, four I added because the design depends on them.</p>
+  <div class="table-wrap">
+  <table>
+    <tbody>
+      <tr><td class="num">1–3</td><td><strong>Schema, team totals, join</strong>: foreign keys reject outsiders' stones; a totals view; joining is one transaction, and a wrong password or joining twice is rejected.</td><td class="ok">✓ tested</td></tr>
+      <tr><td class="num">4–6</td><td><strong>Hello world, Hello styles, read/write</strong>: live on Vercel, the full style guide at <a href="https://weigh-in-liart.vercel.app/styles">/styles</a>, stones saved and reloaded.</td><td class="ok">✓</td></tr>
+      <tr><td class="num">7</td><td><strong>Sign-in</strong>: email + password instead of magic links (<a href="#m2">why</a>).</td><td class="part">◐ changed</td></tr>
+      <tr><td class="num">8</td><td><strong>Live updates</strong>: changes reach other laptops in under a second, with a polling fallback.</td><td class="ok">✓ measured</td></tr>
+      <tr><td class="num">9–10</td><td><strong>Privacy and reveal</strong> <em>(added)</em>: before the reveal even direct API calls return none of a teammate's stones; the last seal, or the 24 h deadline, reveals on every laptop.</td><td class="ok">✓ tested</td></tr>
+      <tr><td class="num">11–12</td><td><strong>Piles and live rebalancing</strong> <em>(added)</em>: identical piles on every laptop; dragging work shows live on teammates' screens.</td><td class="ok">✓ tested</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3 id="process">How I worked with Claude Code</h3>
+  <blockquote class="prompt">
+    […] Ask me the questions you need to ask one by one so we can make the implementation of the hello world, and the
+    full app. I will also need you to tell me when to go on github, vercel, and supabase to set things up there, but I
+    will fully own that. Also, you are not allowed to modfy the figma at all.
+    <cite>Prompt 7 · Nov 19</cite>
+  </blockquote>
+  <p>
+    Every open product question came to me as one multiple-choice question. I answered 43; on 18 I rejected the
+    recommendation or wrote my own answer. The team's Figma stayed read-only, so every departure from it was an explicit
+    decision, recorded with its date.
+  </p>
+
+  <h3 id="milestones">Milestones</h3>
+  <ol class="timeline">
+
+    <li class="step" id="m1">
+      <span class="stone" style="--c: var(--slides)"></span>
+      <div class="step-head"><h3>1 · Foundations and the look of a stone</h3>
+        <a class="commit" href="https://github.com/theodorbuth/weigh-in/commit/e47d30d">e47d30d</a>
+        <a class="commit" href="https://github.com/theodorbuth/weigh-in/commit/7b28d51">7b28d51</a></div>
+      <div class="body">
+        <p>Hello world deployed, then the team's whole style guide rebuilt in code. Figma's stones were flat; I asked for something else:</p>
+        <blockquote class="prompt">Honestly I'd like the piles to look a bit 3d. Basically make them feel realistic<cite>Answer 9</cite></blockquote>
+        <p>Stones became glossy SVG pebbles whose <strong>area is proportional to hours</strong>, so a 4-hour stone looks heavier than a 1-hour one.</p>
+        <figure><a class="zoom" href="assets/build/7b28d51-styles.png"><img src="assets/build/7b28d51-styles.png" alt="The /styles page at commit 7b28d51: the team's color tokens and Lato type scale, glossy 3D stones sized by hours (pebble 0.5 h up to a 9 h boulder, plus dashed, grey and outlined variants), a task pit, a layered pile, controls and the Edit a stone card." loading="lazy" /></a><figcaption><b>Deployed · <code>7b28d51</code></b> · /styles, the Hello styles frame rebuilt in code</figcaption></figure>
+      </div>
+    </li>
+
+    <li class="step" id="m2">
+      <span class="stone" style="--c: var(--editing)"></span>
+      <div class="step-head"><h3>2 · Rules before schema</h3>
+        <a class="commit" href="https://github.com/theodorbuth/weigh-in/commit/df3a030">df3a030</a>
+        <a class="commit" href="https://github.com/theodorbuth/weigh-in/commit/4c0e0fe">4c0e0fe</a></div>
+      <div class="body">
+        <p>Before writing any SQL, I answered twelve “what if…” questions about the weekly check-in, one at a time, so the database itself could enforce each answer. Eight times I took Claude's recommendation; four times I decided differently.</p>
+        <table class="edge">
+          <thead><tr><th>What if…</th><th>Rule</th><th></th></tr></thead>
+          <tbody>
+            <tr><td>Only 2 of 3 invited people have joined</td><td>The reveal waits for everyone who <em>joined</em>.</td><td><a href="prompts.html#build-answer-11">11</a></td></tr>
+            <tr><td>Who sets the team size?</td><td>Nobody types it: 1 on create, +1 per join, −1 per leave.</td><td class="mine"><a href="prompts.html#build-answer-15">15 · mine</a></td></tr>
+            <tr><td>Someone joins mid check-in</td><td>They take part in this round.</td><td><a href="prompts.html#build-answer-12">12</a></td></tr>
+            <tr><td>I log work before a check-in opens</td><td>Private drafts that join the round when I seal.</td><td><a href="prompts.html#build-answer-13">13</a></td></tr>
+            <tr><td>I change my mind after sealing</td><td>Sealing is final.</td><td><a href="prompts.html#build-answer-14">14</a></td></tr>
+            <tr><td>The 24 h deadline passes and Mei never sealed</td><td>Reveal without her; her stones roll into the next round.</td><td><a href="prompts.html#build-answer-16">16</a></td></tr>
+            <tr><td>Does Mei count in the group average?</td><td>No: excluded this round, and she can't be assigned work.</td><td class="mine"><a href="prompts.html#build-answer-21">21 · mine</a></td></tr>
+            <tr><td>A carried-over task is sealed with no hours</td><td>Skipped and carried again; sealed stones always have hours.</td><td class="mine"><a href="prompts.html#build-answer-17">17 · mine</a></td></tr>
+            <tr><td>Open work has no category</td><td>Category required, with “+ New category” right there.</td><td class="mine"><a href="prompts.html#build-answer-18">18 · mine</a></td></tr>
+            <tr><td>Two people privately create “Video”</td><td>Merged into the earliest at the reveal.</td><td><a href="prompts.html#build-answer-19">19</a></td></tr>
+            <tr><td>Check-in time arrives mid-rebalancing</td><td>It waits for the plan to lock; one round at a time.</td><td><a href="prompts.html#build-answer-20">20</a></td></tr>
+            <tr><td>Where do names come from?</td><td>Asked once after the first sign-in.</td><td><a href="prompts.html#build-answer-22">22</a></td></tr>
+          </tbody>
+        </table>
+        <p>Magic-link sign-in needed a paid email domain to reach Penn inboxes, so I cut it:</p>
+        <blockquote class="prompt">Can we not just ignore the email bs right now and not send emails? And just join with links and stuff?<cite>Answer 23</cite></blockquote>
+        <figure><a class="zoom" href="assets/build/supabase-schema.png"><img src="assets/build/supabase-schema.png" alt="Supabase schema diagram: users, projects, members, rounds, seals, agreements, stones, categories, open_work and links, connected by foreign keys." loading="lazy" /></a><figcaption><b>Final schema</b> · 10 tables, exported from Supabase. Seals and agreements are their own tables so “everyone sealed” and “everyone agreed” are simple counts.</figcaption></figure>
+      </div>
+    </li>
+
+    <li class="step" id="m3">
+      <span class="stone" style="--c: var(--green)"></span>
+      <div class="step-head"><h3>3 · The core loop: place, seal, reveal, rebalance</h3>
+        <a class="commit" href="https://github.com/theodorbuth/weigh-in/commit/6fa9d6e">6fa9d6e</a>
+        <a class="commit" href="https://github.com/theodorbuth/weigh-in/commit/47222e9">47222e9</a>
+        <a class="commit" href="https://github.com/theodorbuth/weigh-in/commit/ccb09bb">ccb09bb</a>
+        <a class="commit" href="https://github.com/theodorbuth/weigh-in/commit/1b9f107">1b9f107</a></div>
+      <div class="body">
+        <p>Two requirements collided: live updates vs. privacy before the reveal. I resolved it:</p>
+        <blockquote class="prompt">the private placing stays private. Rebalancing is what should be live updates<cite>Answer 30</cite></blockquote>
+        <p>Then, testing with two accounts, I found the loop had no shared ending:</p>
+        <blockquote class="prompt">I want it to have a way of checking who sealed and who didn't. […] the rebalancing is also something that people need to agree on, in the same way people all seal<cite>Prompt 40</cite></blockquote>
+        <ul class="decisions">
+          <li>A dark stage only while you wait sealed; light everywhere else.</li>
+          <li>Plans lock when everyone who sealed presses “I agree”; any change clears the agreements.</li>
+          <li>The abrupt reveal became a 3-second animation: stones drop in grey, then warm into colour.</li>
+        </ul>
+        <figure><div class="clip"><video src="assets/build/live-drag.mp4" autoplay muted loop playsinline controls aria-label="Two browser windows, one per teammate, on the Team view during rebalancing: dragging open work onto a pile in one window updates both piles and totals in the other."></video></div><figcaption><b>Live rebalancing</b> · two accounts side by side; a drag in one window shows up in the other</figcaption></figure>
+        <figure><div class="clip"><video src="assets/build/reveal.mp4" autoplay muted loop playsinline controls aria-label="Two teammates' My stones views: both seal, and the Team view reveals with stones dropping in grey, then turning into colour."></video></div><figcaption><b>Seal → reveal</b> · both teammates seal; stones drop in grey, then warm into colour</figcaption></figure>
+      </div>
+    </li>
+
+    <li class="step" id="m4">
+      <span class="stone" style="--c: var(--coding)"></span>
+      <div class="step-head"><h3>4 · Fixes from use</h3>
+        <a class="commit" href="https://github.com/theodorbuth/weigh-in/commit/3df4ceb">3df4ceb</a>
+        <a class="commit" href="https://github.com/theodorbuth/weigh-in/commit/8e25e93">8e25e93</a></div>
+      <div class="body">
+        <blockquote class="prompt">In the project view there is no clear way to go back to the homescreen/ dashboard of all projects. I know that clicking the WeighIn logo does it, but users wouldn't. […]<cite>Prompt 51 · Dec 7</cite></blockquote>
+        <p>A Home button, read-only stone details on the Team view, and personal archiving: it hides a project from my Home only, and the team's project keeps running.</p>
+        <figure><a class="zoom" href="assets/build/8e25e93-archive.png"><img src="assets/build/8e25e93-archive.png" alt="Home on the live app: a home button next to the logo, project cards with a ⋯ menu, and an 'Archived (2)' section noting it is only hidden for you." loading="lazy" /></a><figcaption><b>Deployed · <code>8e25e93</code></b> · Home button, ⋯ menu on each card, and the personal “Archived” section</figcaption></figure>
+      </div>
+    </li>
+  </ol>
+
+  <h3 id="design-to-code">Design → code</h3>
+  <div class="compare">
+    <figure><span class="tag">Hi-fi · Ornella &amp; Diasali</span><a class="zoom" href="assets/figma/hifi-team-dashboard.png"><img src="assets/figma/hifi-team-dashboard.png" alt="Hi-fi Team dashboard: brick-like towers on a navy stage with a group average line." loading="lazy" /></a></figure>
+    <figure><span class="tag built">Built</span><a class="zoom" href="assets/build/team-plan-locked.png"><img src="assets/build/team-plan-locked.png" alt="Built Team view after the plan locked: 3D mounds on a light stage, pale dashed planned stones on top, a hover card reading Plan · Vibes · 2 h, totals 26 h and 16.5 h with +2 h planned." loading="lazy" /></a></figure>
+  </div>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Hi-fi</th><th>Built</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>Flat, identical stones</td><td>3D pebbles, area ∝ hours</td><td>The metaphor needs weight to be visible.</td></tr>
+      <tr><td>Towers on a navy stage</td><td>Mounds on a light stage</td><td>Dark now marks only the sealed wait.</td></tr>
+      <tr><td>Average line across piles</td><td>“Group average” label + deltas</td><td>Mound height isn't proportional to hours, so a line would mislead.</td></tr>
+      <tr><td>One pile per person on Home</td><td>One team pile per card</td><td>Home is about the project, not comparing people.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>
+    <strong>Hardest technical part:</strong> privacy the browser can't bypass. Hiding stones in the UI isn't enough,
+    since anyone can call the API from dev tools, so the rule lives in the database as row-level security. A database
+    job runs every minute to reveal at the deadline even when every laptop is closed. 29 automated database checks cover
+    the requirements.
+  </p>
+</section>
+
+<!-- ============================== RESULT ============================== -->
+<section id="result">
+  <div class="eyebrow"><span class="stone" style="--c: var(--green)"></span>Final result</div>
+  <h2>Final result</h2>
+  <div class="video">
+    <iframe src="https://www.youtube-nocookie.com/embed/VECXNzOnWW0" title="Weigh In: final narrated demo" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+  </div>
+  <p>Final narrated demo · <a href="https://www.youtube.com/watch?v=VECXNzOnWW0">YouTube ↗</a>. An <a href="https://youtu.be/9BTt3TxPXZ4">earlier demo</a> shows the app before the Dec 7 fixes.</p>
+  <p>
+    <a href="https://weigh-in-liart.vercel.app">Live app</a> ·
+    <a href="https://github.com/theodorbuth/weigh-in">Source code</a> ·
+    <a href="prompts.html">Prompt log</a>
+  </p>
+</section>
+
+<!-- ============================== REFLECTION ============================== -->
+<section id="reflection">
+  <div class="eyebrow"><span class="stone" style="--c: var(--slides)"></span>Looking back</div>
+  <h2>Reflection</h2>
+  <p>
+    Leading an AI implementation is the most accurate form of modern design work that I partook in in this class.
+    Claude could write a migration in minutes, but not decide what happens when someone misses the deadline, or
+    confidently defend the other consequential, real world choies in the design. Most of my time went into those
+    calls and into making the interaction feel polished, thinking of the details, implementing user feedback,
+    and testing the interface like a real user would before any user had to touch it.
+  </p>
+</section>
+
+<!-- ============================== AI ============================== -->
+<section id="ai">
+  <div class="eyebrow"><span class="stone" style="--c: var(--navy)"></span>Course AI policy</div>
+  <h2>AI attribution</h2>
+  <ul>
+    <li><strong>Sketches and wireframe:</strong> mine, no AI. <strong>Hi-fi:</strong> Ornella and Diasali.</li>
+    <li><strong>All Weigh In code</strong> (app, migrations, tests): written by Claude Code, directed by me. The repo
+      README says so. <a href="prompts.html#build">Prompts</a> ·
+      <a href="https://claude.ai/share/6defb2f3-97ef-42e0-a9c8-4c739cd60eb5">planning chat on Claude web ↗</a></li>
+    <li><strong>This portfolio:</strong> site code and first draft of the text by Claude Code (Claude Opus 5.5), edited by
+      me. <a href="prompts.html#portfolio">Prompts</a></li>
+  </ul>
+  <p>Quotes on this page are copied word for word from the prompt log, typos included.</p>
+</section>
+
+</main>
+</div>
+
+<footer>
+  Theodor Bulacovschi · CIS 4120/5120 · University of Pennsylvania · Fall 2026
+</footer>
+
+<dialog class="lightbox" id="lightbox"><img alt="" /></dialog>
+
+<script>
+  // Lightbox for screenshots: links with class "zoom" open their image full-size.
+  const box = document.getElementById('lightbox');
+  const boxImg = box.querySelector('img');
+  document.querySelectorAll('a.zoom').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    const img = a.querySelector('img');
+    boxImg.src = a.href; boxImg.alt = img ? img.alt : '';
+    box.showModal();
+  }));
+  box.addEventListener('click', () => box.close());
+
+  // Highlight the current section in the table of contents.
+  const links = [...document.querySelectorAll('.toc a')];
+  const byId = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
+  const seen = new Set();
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => en.isIntersecting ? seen.add(en.target.id) : seen.delete(en.target.id));
+    const first = [...byId.keys()].find(id => seen.has(id));
+    if (!first) return;
+    links.forEach(a => a.classList.remove('active'));
+    byId.get(first).classList.add('active');
+  }, { rootMargin: '0px 0px -70% 0px' });
+  byId.forEach((_, id) => { const el = document.getElementById(id); if (el) io.observe(el); });
+</script>
+</body>
+</html>
